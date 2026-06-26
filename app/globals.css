@@ -1,0 +1,236 @@
+@import "@heroui/styles";
+
+@theme inline {
+  --font-sans: var(--font-english);
+  --font-mono: var(--font-geist-mono);
+}
+
+html[data-locale="en"] {
+  --font-sans: var(--font-english);
+}
+
+html[data-locale="km"] {
+  --font-sans: var(--font-khmer);
+}
+
+html[data-locale="km"] body,
+html[data-locale="km"] button,
+html[data-locale="km"] input,
+html[data-locale="km"] textarea,
+html[data-locale="km"] select {
+  font-family:
+    var(--font-khmer),
+    var(--font-khmer-fallback),
+    "Kantumruy Pro",
+    "Noto Sans Khmer",
+    system-ui,
+    sans-serif;
+  font-feature-settings: "kern" 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── HeroUI theme overrides (modern violet) ── */
+@layer base {
+  :root,
+  .light,
+  [data-theme="light"] {
+    --radius: 0.75rem;
+    --background: oklch(0.988 0.003 286);
+    --foreground: oklch(0.21 0.006 286);
+    --surface: oklch(1 0 0);
+    --surface-secondary: oklch(0.965 0.004 286);
+    --muted: oklch(0.52 0.014 286);
+    --accent: oklch(0.55 0.22 286);
+    --accent-foreground: oklch(0.99 0 0);
+    --border: oklch(0.91 0.006 286);
+    --separator: oklch(0.93 0.005 286);
+
+    --bg-mesh-a: color-mix(in oklch, var(--accent) 14%, transparent);
+    --bg-mesh-b: color-mix(in oklch, var(--accent) 8%, transparent);
+    --bg-mesh-c: color-mix(in oklch, var(--foreground) 4%, transparent);
+    --bg-orb-a: color-mix(in oklch, var(--accent) 18%, transparent);
+    --bg-orb-b: color-mix(in oklch, var(--accent) 12%, transparent);
+    --bg-orb-c: color-mix(in oklch, var(--accent) 8%, transparent);
+    --bg-grid: color-mix(in oklch, var(--foreground) 6%, transparent);
+    --bg-dot: color-mix(in oklch, var(--foreground) 5%, transparent);
+  }
+
+  .dark,
+  [data-theme="dark"] {
+    --background: oklch(0.14 0.008 286);
+    --foreground: oklch(0.97 0.002 286);
+    --surface: oklch(0.19 0.008 286);
+    --surface-secondary: oklch(0.22 0.008 286);
+    --muted: oklch(0.68 0.012 286);
+    --accent: oklch(0.72 0.17 286);
+    --accent-foreground: oklch(0.16 0.01 286);
+    --border: oklch(0.28 0.008 286);
+    --separator: oklch(0.25 0.008 286);
+
+    --bg-mesh-a: color-mix(in oklch, var(--accent) 22%, transparent);
+    --bg-mesh-b: color-mix(in oklch, var(--accent) 14%, transparent);
+    --bg-mesh-c: color-mix(in oklch, var(--foreground) 5%, transparent);
+    --bg-orb-a: color-mix(in oklch, var(--accent) 28%, transparent);
+    --bg-orb-b: color-mix(in oklch, var(--accent) 18%, transparent);
+    --bg-orb-c: color-mix(in oklch, var(--accent) 12%, transparent);
+    --bg-grid: color-mix(in oklch, var(--foreground) 5%, transparent);
+    --bg-dot: color-mix(in oklch, var(--foreground) 4%, transparent);
+  }
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+/* ── Ambient page background ── */
+.page-background {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.page-background__base {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      var(--background) 0%,
+      color-mix(in oklch, var(--background) 94%, var(--accent)) 50%,
+      var(--background) 100%
+    );
+}
+
+.page-background__mesh {
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(ellipse 50% 40% at 10% 0%, var(--bg-mesh-a), transparent 72%),
+    radial-gradient(ellipse 45% 35% at 90% 8%, var(--bg-mesh-b), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 50% 100%, var(--bg-mesh-c), transparent 75%);
+  filter: blur(48px);
+  opacity: 0.85;
+}
+
+.page-background__particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.55;
+  mask-image: radial-gradient(
+    ellipse 90% 75% at 50% 45%,
+    black 15%,
+    transparent 88%
+  );
+}
+
+.dark .page-background__particles {
+  opacity: 0.45;
+}
+
+.page-background__orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  will-change: transform;
+  z-index: 0;
+}
+
+.page-background__orb--1 {
+  top: -6%;
+  left: -4%;
+  width: min(38vw, 380px);
+  height: min(38vw, 380px);
+  background: radial-gradient(circle, var(--bg-orb-a) 0%, transparent 72%);
+}
+
+.page-background__orb--2 {
+  top: 20%;
+  right: -8%;
+  width: min(42vw, 420px);
+  height: min(42vw, 420px);
+  background: radial-gradient(circle, var(--bg-orb-b) 0%, transparent 72%);
+}
+
+.page-background__orb--3 {
+  bottom: -10%;
+  left: 30%;
+  width: min(46vw, 460px);
+  height: min(32vw, 320px);
+  background: radial-gradient(circle, var(--bg-orb-c) 0%, transparent 72%);
+}
+
+.page-background__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 35%, black 15%, transparent 88%);
+  opacity: 0.5;
+}
+
+.page-background__dots {
+  display: none;
+}
+
+.page-background__noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark .page-background__noise {
+  opacity: 0.04;
+}
+
+.page-background__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 120% 80% at 50% 0%,
+    transparent 50%,
+    color-mix(in oklch, var(--background) 40%, black) 100%
+  );
+  opacity: 0.35;
+}
+
+.dark .page-background__vignette {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-background__orb {
+    animation: none;
+  }
+
+  .page-background__particles {
+    display: none;
+  }
+}
+
+/* ── HeroUI-aligned surfaces ── */
+.surface-card {
+  border: 1px solid var(--separator);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+}
+
+.surface-card-muted {
+  border: 1px solid var(--separator);
+  background: color-mix(in oklch, var(--surface) 88%, var(--surface-secondary) 12%);
+  box-shadow: var(--surface-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer {
+    animation: none;
+  }
+}
